@@ -33,5 +33,6 @@ private:
 	UPROPERTY(EditAnywhere)
 	UStaticMeshComponent* Barrel;
 
+	UPROPERTY(EditAnywhere)
 	URadialForceComponent* RadialForceComponent;
 };

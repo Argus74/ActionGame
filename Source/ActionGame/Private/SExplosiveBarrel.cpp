@@ -3,6 +3,7 @@
 
 #include "SExplosiveBarrel.h"
 
+#include "SAttributeComponent.h"
 #include "PhysicsEngine/RadialForceComponent.h"
 
 // Sets default values
@@ -39,8 +40,11 @@ void ASExplosiveBarrel::Tick(float DeltaTime)
 
 void ASExplosiveBarrel::Explode(UPrimitiveComponent* HitComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit)
 {
-	
 	RadialForceComponent->FireImpulse();
+	if (USAttributeComponent* AttributeComponent = OtherActor->GetComponentByClass<USAttributeComponent>())
+	{
+		AttributeComponent->ApplyHealthChange(-40);
+	}
 }
 
 

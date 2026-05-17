@@ -4,6 +4,7 @@
 #include "SCharacter.h"
 
 #include "KismetTraceUtils.h"
+#include "SAttributeComponent.h"
 #include "SInteractionComponent.h"
 #include "AI/NavigationSystemBase.h"
 #include "Camera/CameraComponent.h"
@@ -24,6 +25,7 @@ ASCharacter::ASCharacter()
 	CameraComp = CreateDefaultSubobject<UCameraComponent>("CameraComp");
 	CameraComp->SetupAttachment(SpringArm);
 	InteractionComp = CreateDefaultSubobject<USInteractionComponent>("InteractionComp");
+	AttributeComp = CreateDefaultSubobject<USAttributeComponent>("AttributeComp");
 	
 	this->bUseControllerRotationYaw = false;
 	this->GetCharacterMovement()->bOrientRotationToMovement = true;
