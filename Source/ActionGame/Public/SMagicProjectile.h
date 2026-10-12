@@ -19,6 +19,15 @@ public:
 	// Sets default values for this actor's properties
 	ASMagicProjectile();
 
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	TObjectPtr<USoundBase> CastingSound;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	TObjectPtr<USoundBase> HitSound;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	TObjectPtr<UAudioComponent> LoopedAudioComponent;
+	
 protected:
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite)
@@ -29,6 +38,8 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	TObjectPtr<UParticleSystemComponent> EffectComp;
+
+	
 	
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;

@@ -12,6 +12,8 @@ class USInteractionComponent;
 class USpringArmComponent;
 class UCameraComponent;
 class UInputAction;
+class UNiagaraSystem;
+
 UCLASS()
 class ACTIONGAME_API ASCharacter : public ACharacter
 {
@@ -55,7 +57,13 @@ protected:
 
 	UPROPERTY(EditAnywhere)
 	TObjectPtr<UAnimMontage> AttackAnim3;
+
+	UPROPERTY(EditDefaultsOnly, Category="Effects")
+	TObjectPtr<UNiagaraSystem> CastingEffect;
+
+	FName RightHandSocket = TEXT("Muzzle_01");
 	
+	FName LeftHandSocket = TEXT("Muzzle_02");
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 	

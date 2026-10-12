@@ -91,3 +91,9 @@ Plugins/**/Intermediate/*
 
 # Cache files for the editor to use
 DerivedDataCache/*
+
+# Local Derived Data Cache
+LocalDerivedDataCache/
+
+# UE5.6 Course Content
+Content/UE56_CPP_COURSECONTENT_v3.zip

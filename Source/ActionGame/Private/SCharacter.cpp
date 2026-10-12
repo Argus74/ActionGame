@@ -4,8 +4,10 @@
 #include "SCharacter.h"
 
 #include "KismetTraceUtils.h"
+#include "NiagaraFunctionLibrary.h"
 #include "SAttributeComponent.h"
 #include "SInteractionComponent.h"
+#include "SMagicProjectile.h"
 #include "AI/NavigationSystemBase.h"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
@@ -48,7 +50,7 @@ void ASCharacter::Tick(float DeltaTime)
 void ASCharacter::PrimaryAttack()
 {
 	this->PlayAnimMontage(AttackAnim);
-	
+	UNiagaraFunctionLibrary::SpawnSystemAttached(CastingEffect, GetMesh(), RightHandSocket, FVector::Zero(), FRotator::ZeroRotator, EAttachLocation::SnapToTarget, true);
 	GetWorldTimerManager().SetTimer(TimerHandle, this, &ASCharacter::OnPrimaryAttackTimerComplete, 0.2f, false);
 }
 
@@ -96,22 +98,25 @@ AActor* ASCharacter::FireProjectileInCameraDirection(UClass* ProjectileClassToSp
 	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 	SpawnParams.Instigator = this;
 	AActor* SpawnedProjectile = GetWorld()->SpawnActor<AActor>(ProjectileClassToSpawn, SpawnTM, SpawnParams);
-
+	
 	return SpawnedProjectile;
 }
 
 
 void ASCharacter::OnPrimaryAttackTimerComplete()
 {
-	FireProjectileInCameraDirection(ProjectileClass, FName(TEXT("Muzzle_01")));
+	TObjectPtr<ASMagicProjectile> Projectile = CastChecked<ASMagicProjectile>(FireProjectileInCameraDirection(ProjectileClass, RightHandSocket));
+	UGameplayStatics::PlaySound2D(GetWorld(), Projectile->CastingSound);
 }
 
 void ASCharacter::OnSecondaryAttackTimerComplete()
 {
-	FireProjectileInCameraDirection(SecondaryProjectileClass, FName(TEXT("Muzzle_02")));
+	TObjectPtr<ASMagicProjectile> Projectile = CastChecked<ASMagicProjectile>(FireProjectileInCameraDirection(SecondaryProjectileClass, LeftHandSocket));
+	UGameplayStatics::PlaySound2D(GetWorld(), Projectile->CastingSound);
 }
 
 void ASCharacter::OnTertiaryAttackTimerComplete()
 {
-	FireProjectileInCameraDirection(TertiaryProjectileClass, FName(TEXT("Muzzle_01")));
+	TObjectPtr<ASMagicProjectile> Projectile = CastChecked<ASMagicProjectile>(FireProjectileInCameraDirection(TertiaryProjectileClass, RightHandSocket));
+	UGameplayStatics::PlaySound2D(GetWorld(), Projectile->CastingSound);
 }
