@@ -4,12 +4,13 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "SGameplayInterface.h"
 #include "SExplosiveBarrel.generated.h"
 
 class URadialForceComponent;
 
 UCLASS()
-class ACTIONGAME_API ASExplosiveBarrel : public AActor
+class ACTIONGAME_API ASExplosiveBarrel : public AActor, public ISGameplayInterface
 {
 	GENERATED_BODY()
 	
@@ -29,6 +30,7 @@ public:
 	UFUNCTION()
 	void Explode(UPrimitiveComponent* HitComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit);
 
+	void Interact_Implementation(APawn* InstigatorPawn) override;
 private:
 	UPROPERTY(EditAnywhere)
 	UStaticMeshComponent* Barrel;

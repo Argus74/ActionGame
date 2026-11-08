@@ -19,7 +19,6 @@ USInteractionComponent::USInteractionComponent()
 
 void USInteractionComponent::PrimaryInteract()
 {
-	FHitResult Hit;
 	AActor* Owner = GetOwner();
 	FVector ViewLocation;
 	FRotator ViewRotation;
@@ -27,7 +26,6 @@ void USInteractionComponent::PrimaryInteract()
 	FVector EndPoint = ViewLocation + 1000 * ViewRotation.Vector();
 	FCollisionObjectQueryParams CollisionObjectQueryParams;
 	CollisionObjectQueryParams.AddObjectTypesToQuery(ECC_WorldDynamic);
-	GetWorld()->LineTraceSingleByObjectType(Hit, ViewLocation, EndPoint, CollisionObjectQueryParams);
 	TArray<struct FHitResult> hits;
 	FCollisionShape sphere;
 	sphere.SetSphere(30.f);

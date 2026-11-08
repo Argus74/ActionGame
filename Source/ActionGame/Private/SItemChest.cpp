@@ -20,8 +20,8 @@ ASItemChest::ASItemChest()
 
 void ASItemChest::Interact_Implementation(APawn* InstigatorPawn)
 {
-	ISGameplayInterface::Interact_Implementation(InstigatorPawn);
-	LidMesh->SetRelativeRotation(FRotator(TargetPitch, 0, 0));
+	//ISGameplayInterface::Interact_Implementation(InstigatorPawn);
+	//LidMesh->SetRelativeRotation(FRotator(TargetPitch, 0, 0));
 }
 
 // Called when the game starts or when spawned

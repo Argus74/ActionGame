@@ -47,4 +47,10 @@ void ASExplosiveBarrel::Explode(UPrimitiveComponent* HitComponent, AActor* Other
 	}
 }
 
+void ASExplosiveBarrel::Interact_Implementation(APawn* InstigatorPawn)
+{
+	RadialForceComponent->FireImpulse();
+}
+
+
 
