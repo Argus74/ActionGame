@@ -43,7 +43,7 @@ void ASExplosiveBarrel::Explode(UPrimitiveComponent* HitComponent, AActor* Other
 	RadialForceComponent->FireImpulse();
 	if (USAttributeComponent* AttributeComponent = OtherActor->GetComponentByClass<USAttributeComponent>())
 	{
-		AttributeComponent->ApplyHealthChange(-40);
+		AttributeComponent->ApplyHealthChange(-40, this);
 	}
 }
 

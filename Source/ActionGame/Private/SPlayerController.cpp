@@ -10,18 +10,24 @@
 
 void ASPlayerController::HandleMove(const FInputActionValue& InputActionValue)
 {
-	const FVector2D MovementVector = InputActionValue.Get<FVector2D>();
-
-	if (PlayerCharacter)
+	if (!PlayerCharacter)
 	{
-		FRotator PlayerControllerRot(this->GetControlRotation());
-		PlayerControllerRot.Pitch = 0;
-		PlayerControllerRot.Roll = 0;
-		
-		PlayerCharacter->AddMovementInput(PlayerControllerRot.Vector(), MovementVector.Y);
-		const FVector RightVector = FRotationMatrix(PlayerControllerRot).GetScaledAxis(EAxis::Y);
-		PlayerCharacter->AddMovementInput(RightVector, MovementVector.X);
+		return;
 	}
+	
+	if (!PlayerCharacter->InputEnabled())
+	{
+		return;
+	}
+	
+	const FVector2D MovementVector = InputActionValue.Get<FVector2D>();
+	FRotator PlayerControllerRot(this->GetControlRotation());
+	PlayerControllerRot.Pitch = 0;
+	PlayerControllerRot.Roll = 0;
+	
+	PlayerCharacter->AddMovementInput(PlayerControllerRot.Vector(), MovementVector.Y);
+	const FVector RightVector = FRotationMatrix(PlayerControllerRot).GetScaledAxis(EAxis::Y);
+	PlayerCharacter->AddMovementInput(RightVector, MovementVector.X);
 }
 
 void ASPlayerController::HandleTurn(const FInputActionValue& InputActionValue)

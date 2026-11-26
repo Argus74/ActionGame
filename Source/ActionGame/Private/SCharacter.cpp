@@ -33,6 +33,31 @@ ASCharacter::ASCharacter()
 	this->GetCharacterMovement()->bOrientRotationToMovement = true;
 }
 
+void ASCharacter::PostInitializeComponents()
+{
+	Super::PostInitializeComponents();
+	AttributeComp->OnHealthChanged.AddDynamic(this, &ASCharacter::OnHealthChanged);
+}
+
+void ASCharacter::OnHealthChanged(AActor* InstigatorActor, USAttributeComponent* OwningComp, float NewHealth, float Delta)
+{
+	AController* InstigatingPlayer = Cast<AController>(InstigatorActor);
+	ACharacter* InstigatingCharacter = IsValid(InstigatingPlayer) ? InstigatingPlayer->GetCharacter() : nullptr;
+	UGameplayStatics::ApplyDamage(this, Delta, InstigatingPlayer, InstigatingCharacter, UDamageType::StaticClass());
+
+	if (FMath::IsNearlyZero(NewHealth) || FMath::IsNegativeOrNegativeZero(NewHealth))
+	{
+		DisableInput(nullptr);
+		GetMovementComponent()->StopMovementImmediately();
+		const float Duration = PlayAnimMontage(DeathMontage);
+		UAnimInstance* AnimInst = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
+		UE_LOG(LogTemp, Warning, TEXT("Death: Montage=%s AnimInstance=%s Duration=%.2f"),
+		*GetNameSafe(DeathMontage), *GetNameSafe(AnimInst), Duration);
+	}
+	
+}
+
+
 // Called when the game starts or when spawned
 void ASCharacter::BeginPlay()
 {  
@@ -49,6 +74,10 @@ void ASCharacter::Tick(float DeltaTime)
 
 void ASCharacter::PrimaryAttack()
 {
+	if (!InputEnabled())
+	{
+		return;
+	}
 	this->PlayAnimMontage(AttackAnim);
 	UNiagaraFunctionLibrary::SpawnSystemAttached(CastingEffect, GetMesh(), RightHandSocket, FVector::Zero(), FRotator::ZeroRotator, EAttachLocation::SnapToTarget, true);
 	GetWorldTimerManager().SetTimer(TimerHandle, this, &ASCharacter::OnPrimaryAttackTimerComplete, 0.2f, false);
@@ -56,6 +85,10 @@ void ASCharacter::PrimaryAttack()
 
 void ASCharacter::SecondaryAttack()
 {
+	if (!InputEnabled())
+	{
+		return;
+	}
 	this->PlayAnimMontage(AttackAnim2);
 
 	GetWorldTimerManager().SetTimer(SecondaryTimerHandle, this, &ASCharacter::OnSecondaryAttackTimerComplete, 0.2f, false);
@@ -63,6 +96,10 @@ void ASCharacter::SecondaryAttack()
 
 void ASCharacter::TertiaryAttack()
 {
+	if (!InputEnabled())
+	{
+		return;
+	}
 	this->PlayAnimMontage(AttackAnim3);
 
 	GetWorldTimerManager().SetTimer(TertiaryTimerHandle, this, &ASCharacter::OnTertiaryAttackTimerComplete, 0.2f, false);
@@ -120,3 +157,4 @@ void ASCharacter::OnTertiaryAttackTimerComplete()
 	TObjectPtr<ASMagicProjectile> Projectile = CastChecked<ASMagicProjectile>(FireProjectileInCameraDirection(TertiaryProjectileClass, RightHandSocket));
 	UGameplayStatics::PlaySound2D(GetWorld(), Projectile->CastingSound);
 }
+

@@ -3,6 +3,8 @@
 
 #include "SAttributeComponent.h"
 
+#include "GameFramework/Character.h"
+
 // Sets default values for this component's properties
 USAttributeComponent::USAttributeComponent()
 {
@@ -13,10 +15,17 @@ USAttributeComponent::USAttributeComponent()
 	// ...
 }
 
-bool USAttributeComponent::ApplyHealthChange(float Delta)
+bool USAttributeComponent::ApplyHealthChange(float Delta, AActor* Instigator)
 {
-	Health += Delta;
-	OnHealthChanged.Broadcast(nullptr, this, Health, Delta);
-	return true;
+	int OldHealth = Health;
+	Health = FMath::Clamp( Health + Delta, 0, GetDefault<USAttributeComponent>()->Health);
+
+	if (!FMath::IsNearlyEqual(OldHealth, Health))
+	{
+		OnHealthChanged.Broadcast(Instigator, this, Health, Delta);
+		return true;
+	}
+	
+	return false;
 }
 

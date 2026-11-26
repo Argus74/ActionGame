@@ -53,7 +53,7 @@ void ASMagicProjectile::OnSphereComponentOverlapCallback(UPrimitiveComponent* Ov
 	{
 		if (USAttributeComponent* AttributeComponent = Cast<USAttributeComponent>(OtherActor->GetComponentByClass(USAttributeComponent::StaticClass())))
 		{
-			AttributeComponent->ApplyHealthChange(-20.0f);
+			AttributeComponent->ApplyHealthChange(-20.0f, GetInstigator());
 		}
 	}
 }

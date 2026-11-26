@@ -20,6 +20,12 @@ USInteractionComponent::USInteractionComponent()
 void USInteractionComponent::PrimaryInteract()
 {
 	AActor* Owner = GetOwner();
+	APawn* OwnerPawn = Cast<APawn>(Owner);
+	if (!OwnerPawn->InputEnabled())
+	{
+		return;
+	}
+	
 	FVector ViewLocation;
 	FRotator ViewRotation;
 	Owner->GetActorEyesViewPoint(ViewLocation, ViewRotation);
@@ -40,7 +46,6 @@ void USInteractionComponent::PrimaryInteract()
 		{
 			if (HitActor->Implements<USGameplayInterface>())
 			{
-				APawn* OwnerPawn = Cast<APawn>(Owner);
 				ISGameplayInterface::Execute_Interact(HitActor, OwnerPawn);
 				break;
 			}
