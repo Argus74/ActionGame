@@ -27,4 +27,7 @@ protected:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Attributes")
 	float Health;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Attributes")
+	float HealthMax;
 };
